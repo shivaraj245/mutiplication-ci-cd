@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevSecOps Multiplication Table</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ DevSecOps Multiplication Table 🔢</h1>
+            <p>Secure API + Simple Math = Perfect Demo!</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="input-section">
+                <div class="card">
+                    <h3>📊 Generate Multiplication Table</h3>
+                    <div class="form-group">
+                        <label for="number-input">Enter a number (1-100):</label>
+                        <input type="number" id="number-input" min="1" max="100" value="7" class="number-input" placeholder="Enter a number...">
+                        <button onclick="generateTable()" class="btn btn-primary">Generate Table</button>
+                    </div>
+                    <div class="quick-buttons">
+                        <p>Quick Examples:</p>
+                        <button onclick="quickGenerate(5)" class="btn-quick">5</button>
+                        <button onclick="quickGenerate(8)" class="btn-quick">8</button>
+                        <button onclick="quickGenerate(12)" class="btn-quick">12</button>
+                        <button onclick="quickGenerate(15)" class="btn-quick">15</button>
+                    </div>
+                </div>
+                
+                <div class="card stats-card">
+                    <h3>🛡️ Security Status</h3>
+                    <p>Pipeline Status: <span class="status-active">✅ ACTIVE</span></p>
+                    <p>Security Level: <span class="security-high">🛡️ HIGH</span></p>
+                    <p>API Health: <span id="api-health">Checking...</span></p>
+                    <button onclick="checkApiHealth()" class="btn btn-info">Check API Health</button>
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <div id="loading" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Generating table...</p>
+                </div>
+                
+                <div id="results" class="results-container">
+                    <h2>🎯 Welcome to DevSecOps Math Table!</h2>
+                    <p>Enter any number from 1 to 100 and get its multiplication table instantly. This simple app demonstrates enterprise-level security practices!</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <h4>🔒 Secure API</h4>
+                            <p>Input validation and error handling</p>
+                        </div>
+                        <div class="feature">
+                            <h4>⚡ Super Simple</h4>
+                            <p>Just enter a number and get results</p>
+                        </div>
+                        <div class="feature">
+                            <h4>🛡️ DevSecOps</h4>
+                            <p>Automated security scanning pipeline</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Built with Flask API + Clean JavaScript | Secured with DevSecOps Pipeline</p>
+        </footer>
+    </div>
+    
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
