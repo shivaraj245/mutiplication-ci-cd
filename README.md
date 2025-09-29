@@ -103,25 +103,54 @@ Open your browser to `http://localhost:5000` and start generating multiplication
 
 ## 🧪 **Testing & Quality Assurance**
 
-### **Run Tests**
+### **Quick Commands**
 ```bash
-# Unit tests with coverage
-pytest test_app.py -v --cov=app
-
-# Code quality check
-flake8 app.py test_app.py --max-line-length=88
-
-# Security vulnerability scan
-bandit -r . -f json -o security-report.json
-
-# Quick test all endpoints
-python -m pytest test_app.py -v
+# Run individual tests
+python -m pytest test_app.py -v --cov=app
+python -m flake8 app.py test_app.py --max-line-length=88 --exclude=venv
+python -m bandit -r . -f txt --exclude=./venv
 ```
 
-### **Test Coverage**
+### **Complete Quality & Security Suite**
+```bash
+echo "Running complete security and quality checks..."
+
+# 1. Unit Tests with Coverage
+python -m pytest test_app.py -v --cov=app --cov-report=term-missing
+
+# 2. Code Quality Check
+python -m flake8 app.py test_app.py --max-line-length=88 --exclude=venv
+
+# 3. Security Scan (JSON Report)
+python -m bandit -r . -f json -o security-report.json --exclude=./venv
+
+# 4. Security Scan (Human Readable)
+python -m bandit -r . -f txt --exclude=./venv
+
+# 5. View Generated Security Report
+echo "Security Report Generated:"
+type security-report.json
+
+echo "All checks completed!"
+```
+
+### **Advanced Testing Options**
+```bash
+# Test with detailed coverage report
+python -m pytest test_app.py -v --cov=app --cov-report=html
+
+# Security scan with severity levels
+python -m bandit -r . -f txt --exclude=./venv --severity-level medium
+
+# Code quality with specific rules
+python -m flake8 app.py test_app.py --max-line-length=88 --exclude=venv --statistics
+```
+
+### **Test Coverage Results**
 - ✅ **API Endpoints**: 100% coverage
 - ✅ **Error Handling**: Comprehensive error scenarios
 - ✅ **Security Tests**: Automated vulnerability detection
+- ✅ **Integration Tests**: Full request/response cycle testing
 
 ---
 

@@ -1,4 +1,6 @@
-Flask
-pytest
-flake8
-bandit
+Flask==2.3.3
+pytest==8.4.2
+bandit==1.7.5
+flake8==6.1.0
+pytest-cov==4.1.0
+pbr==6.1.0
